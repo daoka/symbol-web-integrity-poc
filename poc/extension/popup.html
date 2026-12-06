@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symbol 配信ファイル検証</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>配信ファイルを検証</h1>
+    <p class="target"><a id="target" href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8000/</a></p>
+    <p id="status" role="status">検証画面を初期化しています…</p>
+    <p id="error" class="error">表示が変わらない場合は、chrome://extensions/ でこの拡張機能を再読み込みしてください。</p>
+    <dl id="results" hidden></dl>
+    <footer>
+      <a id="options" href="options.html" target="_blank" rel="noopener noreferrer">検証設定</a>
+      <a id="transaction" target="_blank" rel="noopener noreferrer" hidden>基準の取引 ↗</a>
+      <button id="verify" type="button" disabled>再検証</button>
+    </footer>
+  </main>
+</body>
+</html>

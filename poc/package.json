@@ -1,0 +1,12 @@
+{
+  "name": "symbol-frontend-integrity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "build:extension": "node build-extension.mjs"
+  },
+  "dependencies": { "symbol-sdk": "3.3.2" }
+}

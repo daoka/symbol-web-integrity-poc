@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Symbol 配信ファイル検証",
+  "version": "0.2.3",
+  "description": "サイト運営者が公開Symbol Testnetに登録した検証基準と配信ファイルを照合します。",
+  "action": {
+    "default_title": "Symbolで配信ファイルを検証",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://401-sai-dual.symboltest.net/*"
+  ],
+  "permissions": ["activeTab", "storage"],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'"
+  }
+}

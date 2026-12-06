@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  color: #241b36;
+  background: #f6f3fb;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+}
+
+main {
+  padding: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+a {
+  color: #4f2d9c;
+  text-underline-offset: 3px;
+}
+
+.target {
+  margin: 4px 0 16px;
+}
+
+#status {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eee7f8;
+  font-weight: 650;
+}
+
+#status[data-state="match"] {
+  background: #e2f3e9;
+}
+
+#status[data-state="mismatch"],
+#status[data-state="error"] {
+  background: #fce6eb;
+}
+
+.error {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  color: #692b45;
+}
+
+dl {
+  margin: 14px 0;
+  padding: 0 12px;
+  border: 1px solid #dfd7ec;
+  border-radius: 9px;
+  background: #fff;
+}
+
+dl div,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+dl div {
+  min-height: 39px;
+}
+
+dl div + div {
+  border-top: 1px solid #eee8f4;
+}
+
+dt {
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, monospace;
+}
+
+dd {
+  flex: none;
+  margin: 0;
+  color: #59516a;
+  font-weight: 650;
+}
+
+dd[data-state="match"] {
+  color: #17603f;
+}
+
+dd[data-state="mismatch"] {
+  color: #9f2447;
+}
+
+button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #4f2d9c;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.options {
+  width: auto;
+}
+
+.options main {
+  max-width: 560px;
+  margin: 24px auto;
+}
+
+.options form {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.options label {
+  display: grid;
+  gap: 4px;
+  font-weight: 650;
+}
+
+.options input {
+  padding: 7px 9px;
+  border: 1px solid #a99cbe;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.options button {
+  justify-self: start;
+}
+
+.options #status {
+  overflow-wrap: anywhere;
+}
+
+.options h2 {
+  font-size: 17px;
+}
+
+.options ul {
+  padding: 0;
+}
+
+.options li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #dfd7ec;
+}
+
+.options li a {
+  overflow-wrap: anywhere;
+}
