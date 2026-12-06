@@ -59,7 +59,7 @@ tx_hash='ここに prepare-site が表示した TX_HASH'
 curl --fail-with-body -sS "$symbol_node/transactionStatus/$tx_hash"
 ```
 
-状態の `group` が `confirmed` になった取引を検証基準として案内する。`failed` の場合は `code` で理由を確認する。 [Symbol RESTのトランザクション状態](https://docs.symbol.dev/api.html)
+状態の `group` が `confirmed` になった取引を検証基準として案内する。`failed` の場合は `code` で理由を確認する。 [Symbol RESTのトランザクション状態](https://docs.symboltest.net/en/devbook/reference/rest/symbol/)
 
 ### 利用者に検証基準を案内する
 
@@ -83,12 +83,12 @@ curl --fail-with-body -sS "$symbol_node/transactionStatus/$tx_hash"
 
 ## 記録済みの公開Testnet取引で照合する
 
-同梱のHTMLとJavaScriptのSHA-256は、2026年12月2日に `http://127.0.0.1:8000` と共に公開Testnetのブロック高 `3,941,988` に記録した。デモでは公式チュートリアルの共有テスト鍵を使ったため、表の取引ハッシュを固定して照合する。 [Testnet Explorer](https://testnet.symbol.fyi/transactions/F6C6794A3759FB69619530A0F370CA0F5CB1577E08D71D19A5B38EAB80A3004A)、[確認済み取引のREST応答](https://401-sai-dual.symboltest.net:3001/transactions/confirmed/F6C6794A3759FB69619530A0F370CA0F5CB1577E08D71D19A5B38EAB80A3004A)
+同梱のHTMLとJavaScriptのSHA-256を、配信オリジン `http://127.0.0.1:8000` とともにJSON形式の取引メッセージに記録した。取引は2026年12月6日に公開Testnetのブロック高 `3,953,796` に収録された。デモでは公式チュートリアルの共有テスト鍵を使ったため、表の取引ハッシュを固定して照合する。 [Testnet Explorer](https://testnet.symbol.fyi/transactions/773F2D90B066581CC24EB94561784C610064884F7B25EC09C6E3BB89FC31FCC4)、[確認済み取引のREST応答](https://401-sai-dual.symboltest.net:3001/transactions/confirmed/773F2D90B066581CC24EB94561784C610064884F7B25EC09C6E3BB89FC31FCC4)
 
 | 運営者からの案内に相当する情報 | デモの値 |
 | --- | --- |
 | サイトのオリジン | `http://127.0.0.1:8000` |
-| 公開済みのTestnet取引ハッシュ | `F6C6794A3759FB69619530A0F370CA0F5CB1577E08D71D19A5B38EAB80A3004A` |
+| 公開済みのTestnet取引ハッシュ | `773F2D90B066581CC24EB94561784C610064884F7B25EC09C6E3BB89FC31FCC4` |
 | 発行者の公開鍵 | `3B6A27BCCEB6A42D62A3A8D02A6F0D73653215771DE243A63AC048A18B59DA29` |
 
 試験用にサンプルを一時ディレクトリへコピーして配信する。`poc/` から実行する。
@@ -100,7 +100,7 @@ printf '%s\n' "$browser_demo"
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$browser_demo"
 ```
 
-利用者の保存操作から試す場合は、拡張機能の「検証設定」に表の値を入力して保存する。デモにはこの取引が初期設定として含まれているため、すぐ照合を試す場合は `http://127.0.0.1:8000/` を開いて拡張ボタンを押す。`localhost` で開いた場合は、取引に記録されている `127.0.0.1` のURLで開き直す。
+デモにはこの取引が初期設定として含まれている。`http://127.0.0.1:8000/` を開いて拡張ボタンを押すと照合できる。同じオリジンに保存済みの設定がある場合はそちらが優先されるので、この取引を使うには「検証設定」で表の値を保存し直す。利用者の保存操作から試す場合も、同じ手順で設定する。`localhost` で開いた場合は、取引に記録されている `127.0.0.1` のURLで開き直す。
 
 - 元のファイルを配信すると、`/` と `/app.js` の両方が一致する。
 - 一時ディレクトリの `app.js` の文言を変えて「再検証」を押すと、`/app.js` のみが不一致になる。Chromeでキャッシュを使わずに再読み込みすると、SRIがこのJavaScriptの実行を拒否する。
@@ -113,7 +113,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$browser_demo"
 ```sh
 node cli.mjs verify \
   'https://401-sai-dual.symboltest.net:3001' \
-  'F6C6794A3759FB69619530A0F370CA0F5CB1577E08D71D19A5B38EAB80A3004A' \
+  '773F2D90B066581CC24EB94561784C610064884F7B25EC09C6E3BB89FC31FCC4' \
   '3B6A27BCCEB6A42D62A3A8D02A6F0D73653215771DE243A63AC048A18B59DA29' \
   'http://127.0.0.1:8000'
 ```
@@ -140,7 +140,7 @@ node cli.mjs verify \
 }
 ```
 
-発行処理は [`integrity.mjs`](integrity.mjs) の `prepareAnchor` と `prepareSiteAnchor`。CLIとChrome拡張機能は [`verification.mjs`](verification.mjs) の照合処理を共用する。公開済みのデモ取引を含む改行区切りのメッセージも引き続き照合できる。取引の収録有無はRESTノードの `/transactions/confirmed/{hash}` に依存し、ファイナリティは検証対象外。応答本文が16 KiBを超えた場合は検証不能とする。
+発行処理は [`integrity.mjs`](integrity.mjs) の `prepareAnchor` と `prepareSiteAnchor`。CLIとChrome拡張機能は [`verification.mjs`](verification.mjs) の照合処理を共用する。取引の収録有無はRESTノードの `/transactions/confirmed/{hash}` に依存し、ファイナリティは検証対象外。応答本文が16 KiBを超えた場合は検証不能とする。
 
 拡張機能の対象はHTTPSと、試験用の `http://127.0.0.1` または `http://localhost`。取得するのはCookieとキャッシュを使わずに取り直したレスポンス本文で、上限は1ファイルあたり4 MiB。タブが取得した本文やJavaScriptの実行状態とは独立した照合であり、実行前の遮断はブラウザーのSRIなど別の仕組みが担う。 [Chromeの `activeTab` 権限](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab)
 
